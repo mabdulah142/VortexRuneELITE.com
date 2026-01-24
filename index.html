@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VortexRune | Elite OSRS Services & Premium Accounts</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="reviews-styles.css">
+    <link rel="stylesheet" href="auth-styles.css">
+    <link rel="stylesheet" href="toast-notifications.css">
+</head>
+
+<body>
+
+    <!-- Welcome Popup -->
+    <div class="popup-overlay" id="welcomePopup">
+        <div class="popup-container tilt-effect">
+            <button class="close-btn" id="closePopup"><i class="ri-close-line"></i></button>
+
+            <div class="popup-header">
+                <!-- Replaced icon with the Banner Image for branding -->
+                <div class="brand-showcase">
+                    <img src="vortexrune-banner.jpg" alt="VortexRune Elite Services"
+                        class="popup-banner pulse-animation">
+                </div>
+            </div>
+
+            <h1 class="popup-title">
+                WELCOME TO <span class="highlight-gold text-glow">VORTEXRUNE <br> ELITE!</span>
+            </h1>
+
+            <p class="popup-subtitle">
+                Elite OSRS services & premium accounts crafted by experts. <br>
+                <span class="accent-text">100% Hand-Trained. Zero Bots. Pure Excellence.</span>
+            </p>
+
+            <div class="popup-stats">
+                <div class="stat-box float-animation" style="animation-delay: 0.1s;">
+                    <i class="ri-sword-fill stat-icon"></i>
+                    <span class="stat-highlight">500+ ORDERS</span>
+                </div>
+                <div class="stat-box float-animation" style="animation-delay: 0.2s;">
+                    <i class="ri-shield-check-fill stat-icon"></i>
+                    <span class="stat-highlight">100% SAFE</span>
+                </div>
+                <div class="stat-box float-animation" style="animation-delay: 0.3s;">
+                    <i class="ri-time-fill stat-icon"></i>
+                    <span class="stat-highlight">24/7 SUPPORT</span>
+                </div>
+            </div>
+
+            <button class="cta-button primary shine-effect">
+                <i class="ri-sword-line"></i> Explore Services
+            </button>
+
+            <div class="popup-links">
+                <div class="link-row">
+                    <!-- Trigger Private Access Modal -->
+                    <a href="#" class="social-link hover-slide" id="triggerPrivate">
+                        <i class="ri-lock-2-line link-icon gold"></i>
+                        <span>Private Access</span>
+                    </a>
+                    <a href="https://discord.gg/qdf4HV92" target="_blank" class="social-link hover-slide">
+                        <i class="ri-gamepad-line link-icon discord"></i>
+                        <span>Discord</span>
+                    </a>
+                </div>
+                <div class="link-row">
+                    <a href="https://chat.whatsapp.com/FB8ZdM1k6Wo3zyY1y7ALOc" target="_blank"
+                        class="social-link hover-slide">
+                        <i class="ri-whatsapp-line link-icon whatsapp"></i>
+                        <span>WhatsApp</span>
+                    </a>
+                    <a href="mailto:fakharhayyat516@gmail.com" class="social-link hover-slide">
+                        <i class="ri-mail-line link-icon email"></i>
+                        <span>Email</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- === NEW ADMIN LOGIN SCREEN === -->
+    <div class="admin-login-overlay" id="adminLoginView" style="display: none;">
+        <div class="login-box glow-red">
+            <div class="lock-icon-container">
+                <i class="ri-lock-2-line"></i>
+            </div>
+            <h2 class="admin-title">Admin Access</h2>
+            <p class="admin-subtitle">Enter the access code to continue</p>
+
+            <div class="input-group">
+                <label>Access Code</label>
+                <input type="password" id="adminPassword" placeholder="••••" class="admin-input">
+            </div>
+
+            <button class="cta-button primary red-btn" id="submitPassword">Access Dashboard</button>
+            <button class="text-btn" id="cancelLogin">← Back to Home</button>
+            <p id="passError" class="error-msg" style="display: none;">Incorrect Access Code</p>
+        </div>
+    </div>
+
+    <!-- === NEW ADMIN DASHBOARD === -->
+    <div class="admin-dashboard-view" id="adminDashboardView" style="display: none;">
+        <!-- Top Bar -->
+        <header class="dash-header">
+            <div>
+                <h1 class="dash-title">Admin Dashboard</h1>
+                <p class="dash-subtitle">Manage service requests and customer tickets</p>
+            </div>
+            <button class="cta-button outline-red" id="adminLogout">
+                <i class="ri-logout-box-line"></i> Logout
+            </button>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <div class="dash-tabs">
+            <button class="tab-btn active" data-tab="tickets">
+                <i class="ri-dashboard-line"></i> Tickets & Orders
+            </button>
+            <button class="tab-btn" data-tab="services">
+                <i class="ri-settings-4-line"></i> Services Management
+            </button>
+        </div>
+
+        <!-- TAB 1: TICKETS & ORDERS -->
+        <div class="dash-content active" id="tab-tickets">
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card blue">
+                    <div class="stat-icon"><i class="ri-group-line"></i></div>
+                    <div class="stat-info">
+                        <span>Total Tickets</span>
+                        <h3>0</h3>
+                    </div>
+                </div>
+                <div class="stat-card yellow">
+                    <div class="stat-icon"><i class="ri-time-line"></i></div>
+                    <div class="stat-info">
+                        <span>Pending</span>
+                        <h3>0</h3>
+                    </div>
+                </div>
+                <div class="stat-card orange">
+                    <div class="stat-icon"><i class="ri-pencil-ruler-2-line"></i></div>
+                    <div class="stat-info">
+                        <span>In Progress</span>
+                        <h3>0</h3>
+                    </div>
+                </div>
+                <div class="stat-card green">
+                    <div class="stat-icon"><i class="ri-check-double-line"></i></div>
+                    <div class="stat-info">
+                        <span>Completed</span>
+                        <h3>0</h3>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="section-title">Service Requests <button class="sm-btn purple">Open Chat View</button></h3>
+
+            <div class="empty-placeholder-box">
+                <i class="ri-group-line large-icon"></i>
+                <p>No tickets yet</p>
+                <span>Service requests will appear here</span>
+            </div>
+        </div>
+
+        <!-- TAB 2: SERVICES MANAGEMENT -->
+        <div class="dash-content" id="tab-services">
+            <div class="services-header-box">
+                <h2>Services Management</h2>
+                <p>Manage service prices, descriptions, and special offers.</p>
+            </div>
+
+            <div class="services-toolbar">
+                <button class="cta-button red-btn" id="openAddModal">
+                    <i class="ri-add-line"></i> Add Service
+                </button>
+                <button class="cta-button red-btn" id="openAccountModal"
+                    style="background: linear-gradient(45deg, #3b82f6, #06b6d4, #8b5cf6) !important;">
+                    <i class="ri-user-add-line"></i> Add Account
+                </button>
+                <button class="cta-button red-btn" id="openGIMModal"
+                    style="background: linear-gradient(45deg, #10b981, #34d399, #059669) !important;">
+                    <i class="ri-exchange-line"></i> Add GIM Trade
+                </button>
+                <button class="cta-button red-btn" id="openGoldModal"
+                    style="background: linear-gradient(45deg, #f59e0b, #fbbf24, #d97706) !important;">
+                    <i class="ri-coins-line"></i> Add Gold Logic
+                </button>
+            </div>
+
+            <!-- Dynamic Services Grid -->
+            <div id="adminServicesGrid" class="services-grid admin-mode">
+                <!-- Services will be added here via JavaScript -->
+                <p class="empty-state" style="color: var(--text-muted); text-align: center; grid-column: 1/-1;">No
+                    services added yet.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content (Behind Popup) -->
+    <main class="main-content">
+        <nav class="navbar">
+            <div class="logo">VortexRune<span class="highlight-gold">ELITE</span></div>
+
+            <!-- Authentication Buttons -->
+            <div class="auth-section">
+                <button class="auth-btn signup-btn" id="signupBtn">
+                    <i class="ri-user-add-line"></i>
+                    Sign Up
+                </button>
+                <button class="auth-btn login-btn" id="loginBtn">
+                    <i class="ri-login-box-line"></i>
+                    Login
+                </button>
+                <!-- User Profile Button (shown when logged in) -->
+                <button class="auth-btn profile-btn" id="userProfileBtn" style="display: none;">
+                    <img src="" alt="Profile" class="profile-avatar">
+                    <span class="profile-name"></span>
+                    <i class="ri-arrow-down-s-line"></i>
+                </button>
+            </div>
+
+            <div class="nav-links">
+                <a href="#" id="navAdminTrigger">Admin Access</a>
+                <a href="#" id="navMyTickets">My Tickets</a>
+                <a href="#">Home</a>
+                <a href="#reviews">Feedback</a>
+                <a href="#services">Top Services</a>
+                <a href="#gim-trades">GIM Trades</a>
+                <a href="#accounts">Accounts</a>
+                <a href="#gold-exchange" class="nav-cta">Gold Exchange</a>
+            </div>
+        </nav>
+
+
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-badge animate-badge">🏆 ELITE OSRS MASTERY AWAITS</div>
+                <h1>Dominate <span class="highlight-gold text-glow">Gielinor</span> Like Never Before</h1>
+                <p>Premium hand-trained accounts & lightning-fast services. Zero bots. Pure skill. Maximum results.</p>
+            </div>
+        </section>
+
+        <section class="services-preview" id="services">
+            <!-- Scythe Decoration -->
+            <div class="scythe-decoration">
+                <img src="https://cdn.discordapp.com/emojis/1463361379216920727.png" alt="Scythe"
+                    class="floating-scythe">
+            </div>
+            <h2>Our Top Services</h2>
+            <div class="services-grid" id="publicServicesGrid">
+                <!-- Public Services will be loaded here -->
+                <p class="empty-state" style="color: var(--text-muted); text-align: center; grid-column: 1/-1;">Loading
+                    services...</p>
+            </div>
+        </section>
+
+        <section class="services-preview" id="accounts">
+            <!-- Scythe Decoration -->
+            <div class="scythe-decoration">
+                <img src="https://cdn.discordapp.com/emojis/1463361379216920727.png" alt="Scythe"
+                    class="floating-scythe">
+            </div>
+            <h2 style="color: #06b6d4; text-shadow: 0 0 10px rgba(6, 182, 212, 0.5);">Premium Accounts</h2>
+            <div class="services-grid" id="publicAccountsGrid">
+                <!-- Accounts will be loaded here -->
+                <p class="empty-state" style="color: var(--text-muted); text-align: center; grid-column: 1/-1;">No
+                    accounts available.</p>
+            </div>
+        </section>
+
+        <section class="services-preview" id="gim-trades">
+            <!-- Scythe Decoration -->
+            <div class="scythe-decoration">
+                <img src="https://cdn.discordapp.com/emojis/1463361379216920727.png" alt="Scythe"
+                    class="floating-scythe">
+            </div>
+            <h2 style="color: #10b981; text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);">GIM Trades / Items</h2>
+            <div class="services-grid" id="publicGIMGrid">
+                <!-- GIM items will be loaded here -->
+                <p class="empty-state" style="color: var(--text-muted); text-align: center; grid-column: 1/-1;">No
+                    trades active.</p>
+            </div>
+        </section>
+
+        <section class="services-preview" id="gold-exchange">
+            <!-- Scythe Decoration -->
+            <div class="scythe-decoration">
+                <img src="https://cdn.discordapp.com/emojis/1463361379216920727.png" alt="Scythe"
+                    class="floating-scythe">
+            </div>
+            <h2 style="color: #f59e0b; text-shadow: 0 0 10px rgba(245, 158, 11, 0.5);">Gold Exchange</h2>
+            <div class="services-grid" id="publicGoldGrid">
+                <!-- Gold offers will be loaded here -->
+                <p class="empty-state" style="color: var(--text-muted); text-align: center; grid-column: 1/-1;">No gold
+                    rates listed.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- === PREMIUM REVIEWS & RATINGS SECTION === -->
+    <section class="reviews-section" id="reviews">
+        <h2 class="reviews-title">
+            <i class="ri-star-fill" style="color: #ffd700;"></i>
+            Customer Reviews
+            <i class="ri-star-fill" style="color: #ffd700;"></i>
+        </h2>
+        <p class="reviews-subtitle">See what our customers are saying</p>
+
+        <!-- Overall Rating Display -->
+        <div class="overall-rating">
+            <div class="rating-number">4.9</div>
+            <div class="rating-stars">
+                <i class="ri-star-fill"></i>
+                <i class="ri-star-fill"></i>
+                <i class="ri-star-fill"></i>
+                <i class="ri-star-fill"></i>
+                <i class="ri-star-half-fill"></i>
+            </div>
+            <!-- Rating count removed -->
+        </div>
+
+        <!-- Reviews Grid -->
+        <div class="reviews-grid">
+            <!-- Reviews will be loaded from reviews-data.js -->
+        </div>
+
+        <!-- Submit Review Button -->
+        <button class="submit-review-btn" id="openReviewModal">
+            <i class="ri-add-circle-line"></i>
+            Submit Your Review
+        </button>
+    </section>
+
+
+
+    <!-- Add Service Modal -->
+
+
+    <!-- Add Service Modal -->
+    <div class="popup-overlay" id="addServiceModal" style="display: none; opacity: 0;">
+        <div class="popup-container" style="max-width: 450px;">
+            <button class="close-btn" id="closeAddModal"><i class="ri-close-line"></i></button>
+            <h2 class="popup-title">Add Service</h2>
+
+            <input type="text" id="newServiceName" placeholder="Service Name (e.g. Infernal Cape)" class="pass-input"
+                style="font-size: 1rem; padding: 12px; text-align: left;">
+            <input type="text" id="newServicePrice" placeholder="Price (e.g. $150)" class="pass-input"
+                style="font-size: 1rem; padding: 12px; text-align: left; margin-top: 0;">
+
+            <label
+                style="color:#a0a0b0; display:block; margin-bottom:10px; font-size:0.9rem; font-weight:600; text-transform: uppercase; letter-spacing: 0.5px;">Service
+                Image(s)</label>
+
+            <label for="newServiceImage" class="custom-file-upload">
+                <i class="ri-upload-cloud-line"></i>
+                <span id="fileLabel">Upload Files from Computer</span>
+            </label>
+            <input type="file" id="newServiceImage" accept="image/*" multiple style="display: none;">
+
+            <!-- Image Preview Container -->
+            <div id="imagePreviewContainer" style="display: none; margin-top: 15px;">
+                <p style="color: #a0a0b0; font-size: 0.85rem; margin-bottom: 10px;">Selected Images:</p>
+                <div id="imagePreviewGrid"
+                    style="display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 10px;">
+                </div>
+            </div>
+
+            <!-- Error Message -->
+            <p id="serviceError" class="error-msg"
+                style="display: none; color: #ff3b3b; text-align: center; margin-top: 15px; font-size: 0.9rem;">
+                <i class="ri-error-warning-line"></i> Please enter Name, Price, and select at least one image
+            </p>
+
+            <button class="cta-button primary" id="saveServiceBtn">Save Service</button>
+        </div>
+    </div>
+
+    <!-- Order Ticket Modal -->
+    <div class="popup-overlay" id="orderTicketModal" style="display: none; opacity: 0;">
+        <div class="popup-container" style="max-width: 500px; text-align: left;">
+            <button class="close-btn" id="closeOrderModal"><i class="ri-close-line"></i></button>
+            <h2 class="popup-title" style="margin-bottom: 20px;">Order Request</h2>
+            <p class="popup-subtitle" style="margin-bottom: 20px;">Service: <span id="orderServiceName"
+                    style="color: var(--primary-gold);"></span></p>
+
+            <label class="form-label">Runescape Name (RSN)</label>
+            <input type="text" id="ticketRSN" class="pass-input form-input" placeholder="Your RSN">
+
+            <label class="form-label">Discord ID</label>
+            <input type="text" id="ticketDiscord" class="pass-input form-input" placeholder="username#1234">
+
+            <label class="form-label">Account Type</label>
+            <select id="ticketType" class="pass-input form-input">
+                <option value="Main">Main Account</option>
+                <option value="Ironman">Ironman</option>
+                <option value="Hardcore">Hardcore Ironman</option>
+                <option value="GIM">Group Ironman</option>
+                <option value="Pure">Pure / Zerker</option>
+            </select>
+
+            <label class="form-label">Current Stats / Levels</label>
+            <input type="text" id="ticketStats" class="pass-input form-input" placeholder="e.g. 90 Range, 45 Def">
+
+            <label class="form-label">Payment Method</label>
+            <select id="ticketPayment" class="pass-input form-input">
+                <option value="OSRS GP">OSRS GP</option>
+                <option value="PayPal">PayPal</option>
+                <option value="Crypto">Crypto</option>
+                <option value="Card">Credit/Debit Card</option>
+            </select>
+
+            <label class="form-label">Extra Notes</label>
+            <textarea id="ticketNotes" class="pass-input form-input" rows="3"
+                placeholder="Any special requests?"></textarea>
+
+            <button class="cta-button primary" id="submitTicketBtn" style="width: 100%; margin-top: 15px;">Submit
+                Request</button>
+        </div>
+    </div>
+
+    <!-- Custom Delete Confirmation Modal -->
+    <div class="popup-overlay" id="deleteConfirmModal" style="display: none; opacity: 0;">
+        <div class="popup-container" style="max-width: 400px;">
+            <div class="popup-header" style="text-align: center; margin-bottom: 20px;">
+                <i class="ri-error-warning-line" style="font-size: 3rem; color: #ff3b3b;"></i>
+            </div>
+            <h2 class="popup-title" style="text-align: center; font-size: 1.3rem;">Confirm Delete</h2>
+            <p class="popup-subtitle" style="text-align: center; margin-bottom: 25px;" id="deleteConfirmMessage">
+                Are you sure you want to delete this item?
+            </p>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <button class="cta-button outline-red" id="deleteConfirmNo"
+                    style="background: transparent; border: 2px solid #6b7280; color: #fff;">
+                    <i class="ri-close-line"></i> No
+                </button>
+                <button class="cta-button primary red-btn" id="deleteConfirmYes">
+                    <i class="ri-check-line"></i> Yes
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Account Modal (Simplified) -->
+    <!-- Re-using Add Service modal structure logic but could be separate. For simplicity, just text. -->
+
+    <!-- My Tickets Modal -->
+    <div class="popup-overlay" id="myTicketsModal" style="display: none; opacity: 0;">
+        <div class="popup-container" style="max-width: 600px; height: 70vh; display: flex; flex-direction: column;">
+            <button class="close-btn" id="closeMyTicketsModal"><i class="ri-close-line"></i></button>
+            <h2 class="popup-title">My <span class="highlight-gold">Tickets</span></h2>
+
+            <div id="myTicketsContainer" style="flex: 1; overflow-y: auto; padding-right: 5px;">
+                <!-- Tickets will be loaded here -->
+                <p class="empty-state" style="color: var(--text-muted); text-align: center; margin-top: 50px;">You
+                    haven't submitted any tickets yet.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ticket Chat Modal -->
+    <div class="popup-overlay" id="ticketChatModal" style="display: none; opacity: 0;">
+        <div class="popup-container"
+            style="max-width: 500px; height: 600px; display: flex; flex-direction: column; padding: 0;">
+
+            <!-- Chat Header -->
+            <div
+                style="padding: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h3 class="popup-title" style="margin: 0; font-size: 1.2rem;">Ticket Chat</h3>
+                    <p class="popup-subtitle" style="margin: 0; font-size: 0.8rem;" id="chatTicketID">#1234 - Service
+                        Name</p>
+                </div>
+                <button class="close-btn" id="closeChatModal" style="position: static;"><i
+                        class="ri-close-line"></i></button>
+            </div>
+
+            <!-- Chat Messages Area -->
+            <div id="chatMessages"
+                style="flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 15px;">
+                <!-- Messages will be injected here -->
+                <p style="text-align: center; color: var(--text-muted); font-size: 0.9rem;">Start of conversation</p>
+            </div>
+
+            <!-- Chat Input Area -->
+            <div style="padding: 20px; border-top: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.2);">
+                <div style="display: flex; gap: 10px;">
+                    <input type="text" id="chatInput" class="pass-input form-input" placeholder="Type a message..."
+                        style="margin: 0;">
+                    <button id="sendChatBtn" class="cta-button primary"
+                        style="margin: 0; width: auto; padding: 0 20px;"><i class="ri-send-plane-fill"></i></button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Sign Up Modal -->
+    <div class="popup-overlay" id="signupModal" style="display: none; opacity: 0;">
+        <div class="popup-container" style="max-width: 450px;">
+            <button class="close-btn" id="closeSignupModal"><i class="ri-close-line"></i></button>
+            <h2 class="popup-title">Create Account</h2>
+            <p class="popup-subtitle">Join the VortexRune Elite community</p>
+
+            <form id="signupForm" style="display: flex; flex-direction: column; gap: 15px;">
+                <div>
+                    <label class="form-label">Username</label>
+                    <input type="text" id="signupUsername" class="form-input" placeholder="Choose a username" required>
+                </div>
+
+                <div>
+                    <label class="form-label">Email Address</label>
+                    <input type="email" id="signupEmail" class="form-input" placeholder="your@email.com" required>
+                </div>
+
+                <div>
+                    <label class="form-label">Password</label>
+                    <input type="password" id="signupPassword" class="form-input" placeholder="Min 6 characters"
+                        required>
+                </div>
+
+                <p id="signupError" class="error-msg"
+                    style="display: none; color: #ff3b3b; text-align: center; font-size: 0.9rem;"></p>
+
+                <button type="submit" class="cta-button primary" style="margin-top: 10px;">
+                    <i class="ri-user-add-line"></i> Create Account
+                </button>
+
+                <p style="text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-top: 10px;">
+                    Already have an account? <a href="#"
+                        onclick="document.getElementById('signupModal').style.display='none'; document.getElementById('loginModal').style.display='flex'; document.getElementById('loginModal').style.opacity='1'; return false;"
+                        style="color: var(--primary-gold); text-decoration: none;">Login here</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="popup-overlay" id="loginModal" style="display: none; opacity: 0;">
+        <div class="popup-container" style="max-width: 450px;">
+            <button class="close-btn" id="closeLoginModal"><i class="ri-close-line"></i></button>
+            <h2 class="popup-title">Welcome Back</h2>
+            <p class="popup-subtitle">Login to your VortexRune account</p>
+
+            <form id="loginForm" style="display: flex; flex-direction: column; gap: 15px;">
+                <div>
+                    <label class="form-label">Email Address</label>
+                    <input type="email" id="loginEmail" class="form-input" placeholder="your@email.com" required>
+                </div>
+
+                <div>
+                    <label class="form-label">Password</label>
+                    <input type="password" id="loginPassword" class="form-input" placeholder="Enter your password"
+                        required>
+                </div>
+
+                <p id="loginError" class="error-msg"
+                    style="display: none; color: #ff3b3b; text-align: center; font-size: 0.9rem;"></p>
+
+                <button type="submit" class="cta-button primary" style="margin-top: 10px;">
+                    <i class="ri-login-box-line"></i> Login
+                </button>
+
+                <p style="text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-top: 10px;">
+                    Don't have an account? <a href="#"
+                        onclick="document.getElementById('loginModal').style.display='none'; document.getElementById('signupModal').style.display='flex'; document.getElementById('signupModal').style.opacity='1'; return false;"
+                        style="color: var(--primary-gold); text-decoration: none;">Sign up here</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Premium Logout Confirmation Modal -->
+    <div class="popup-overlay" id="logoutConfirmModal" style="display: none; opacity: 0;">
+        <div class="popup-container" style="max-width: 420px; text-align: center;">
+            <div class="logout-icon-container">
+                <i class="ri-logout-box-line"></i>
+            </div>
+            <h2 class="popup-title" style="margin-bottom: 15px;">Logout Confirmation</h2>
+            <p class="popup-subtitle" style="margin-bottom: 30px;">
+                Are you sure you want to end your session?<br>
+                <span style="color: var(--text-muted); font-size: 0.85rem;">You can always log back in anytime</span>
+            </p>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                <button class="cta-button outline-btn" id="cancelLogout">
+                    <i class="ri-close-line"></i> Stay Logged In
+                </button>
+                <button class="cta-button primary red-btn" id="confirmLogout">
+                    <i class="ri-logout-box-line"></i> Yes, Logout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Submit Review Modal -->
+    <div class="popup-overlay" id="submitReviewModal" style="display: none; opacity: 0;">
+        <div class="popup-container" style="max-width: 500px;">
+            <button class="close-btn" id="closeReviewModal"><i class="ri-close-line"></i></button>
+            <h2 class="popup-title">Submit Your Review</h2>
+            <p class="popup-subtitle">Share your experience with our services</p>
+
+            <form id="reviewForm" style="display: flex; flex-direction: column; gap: 15px;">
+                <div>
+                    <label class="form-label">Your Name</label>
+                    <input type="text" id="reviewName" class="form-input" placeholder="Enter your name" required>
+                </div>
+
+                <div>
+                    <label class="form-label">Rating</label>
+                    <div class="star-rating" id="starRating">
+                        <i class="ri-star-line" data-rating="1"></i>
+                        <i class="ri-star-line" data-rating="2"></i>
+                        <i class="ri-star-line" data-rating="3"></i>
+                        <i class="ri-star-line" data-rating="4"></i>
+                        <i class="ri-star-line" data-rating="5"></i>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="form-label">Your Review</label>
+                    <textarea id="reviewText" class="form-input" rows="4" placeholder="Tell us about your experience..."
+                        required></textarea>
+                </div>
+
+                <button type="submit" class="cta-button primary" style="margin-top: 10px;">
+                    <i class="ri-send-plane-fill"></i> Submit Review
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Lightbox Overlay -->
+    <div class="lightbox-overlay" id="imageLightbox">
+        <div class="lightbox-container">
+            <button class="lightbox-close" id="closeLightbox"><i class="ri-close-line"></i></button>
+            <img src="" alt="Fullscreen Image" class="lightbox-image" id="lightboxImg">
+            <div class="lightbox-controls">
+                <button class="lightbox-btn" id="prevImg"><i class="ri-arrow-left-s-line"></i></button>
+                <span class="lightbox-counter" id="imgCounter">1 / 1</span>
+                <button class="lightbox-btn" id="nextImg"><i class="ri-arrow-right-s-line"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="toast-notifications.js"></script>
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+    <script src="nav-autohide.js"></script>
+    <script src="reviews-data.js"></script>
+</body>
+
+</html>

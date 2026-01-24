@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clear Data - RuneCore</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0a0e17;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: rgba(139, 92, 246, 0.1);
+            border: 2px solid rgba(139, 92, 246, 0.3);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 500px;
+        }
+        h1 { color: #FFD700; margin-bottom: 20px; }
+        button {
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s;
+        }
+        button:hover { transform: scale(1.05); }
+        .success { 
+            color: #10b981; 
+            font-weight: bold;
+            font-size: 1.2rem;
+            display: none;
+            margin-top: 20px;
+        }
+        .info {
+            color: #94a3b8;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+        .warning {
+            background: rgba(255, 59, 59, 0.1);
+            border: 1px solid rgba(255, 59, 59, 0.3);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>??? Clear Website Data</h1>
+        <div class="info">
+            This will delete all stored data including:
+        </div>
+        <div class="warning">
+            ?? Users, Tickets, Services, Chats - All will be deleted!
+        </div>
+        
+        <button onclick="clearAllData()">Clear All Data</button>
+        <button onclick="clearUsers()">Clear Users Only</button>
+        <button onclick="location.href='index.html'">Back to Website</button>
+        
+        <div class="success" id="successMsg">? Data Cleared Successfully!</div>
+    </div>
+
+    <script>
+        function clearAllData() {
+            if (confirm('Are you sure? This will delete EVERYTHING!')) {
+                localStorage.clear();
+                document.getElementById('successMsg').style.display = 'block';
+                setTimeout(() => {
+                    location.href = 'index.html';
+                }, 2000);
+            }
+        }
+
+        function clearUsers() {
+            if (confirm('This will delete all user accounts. Continue?')) {
+                localStorage.removeItem('runecore_users');
+                localStorage.removeItem('runecore_session');
+                document.getElementById('successMsg').style.display = 'block';
+                setTimeout(() => {
+                    location.href = 'index.html';
+                }, 2000);
+            }
+        }
+    </script>
+</body>
+</html>
