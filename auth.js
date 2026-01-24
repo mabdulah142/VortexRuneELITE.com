@@ -295,6 +295,27 @@ function logoutUser() {
     return { success: true };
 }
 
+// Delete user (New function for fixes)
+function deleteUser(email) {
+    let users = getAllUsers();
+    users = users.filter(u => u.email.toLowerCase() !== email.toLowerCase());
+    saveUsers(users);
+
+    // If deleted user was logged in, logout
+    const session = getCurrentSession();
+    if (session && session.email.toLowerCase() === email.toLowerCase()) {
+        logoutUser();
+    }
+    return { success: true };
+}
+
+// Global Force Clear (For debugging)
+window.forceClear = function () {
+    localStorage.clear();
+    alert('All data cleared! Page will reload.');
+    location.reload();
+};
+
 // Check if user is logged in
 function isLoggedIn() {
     const session = getCurrentSession();
@@ -431,7 +452,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (loginForm) {
         loginForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            const email = document.getElementById('loginEmail').value;
+            // TRIM INPUTS TO FIX SPACE ISSUES
+            const email = document.getElementById('loginEmail').value.trim();
             const password = document.getElementById('loginPassword').value;
 
             const result = loginUser(email, password);
@@ -444,7 +466,33 @@ document.addEventListener('DOMContentLoaded', () => {
                 loginForm.reset();
             } else {
                 if (errorMsg) {
-                    errorMsg.textContent = result.error;
+                    // Show error with RESET option if account exists but password wrong
+                    if (result.error === 'Invalid email or password') {
+                        errorMsg.innerHTML = `${result.error}. <br><a href="#" id="forceResetBtn" style="color: #ff3b3b; text-decoration: underline; font-weight: bold;">Reset this account?</a>`;
+
+                        // Add listener to new reset button
+                        setTimeout(() => {
+                            const resetBtn = document.getElementById('forceResetBtn');
+                            if (resetBtn) {
+                                resetBtn.addEventListener('click', (e) => {
+                                    e.preventDefault();
+                                    if (confirm('Delete account for ' + email + '? You can then sign up again.')) {
+                                        deleteUser(email);
+                                        errorMsg.textContent = 'Account deleted. Please Sign Up again.';
+                                        errorMsg.style.color = '#10b981';
+                                        setTimeout(() => {
+                                            document.getElementById('loginModal').style.display = 'none';
+                                            document.getElementById('signupModal').style.display = 'flex';
+                                            document.getElementById('signupModal').style.opacity = '1';
+                                            document.getElementById('signupEmail').value = email;
+                                        }, 1500);
+                                    }
+                                });
+                            }
+                        }, 100);
+                    } else {
+                        errorMsg.textContent = result.error;
+                    }
                     errorMsg.style.display = 'block';
                 }
             }
