@@ -476,16 +476,51 @@ document.addEventListener('DOMContentLoaded', () => {
                             if (resetBtn) {
                                 resetBtn.addEventListener('click', (e) => {
                                     e.preventDefault();
-                                    if (confirm('Delete account for ' + email + '? You can then sign up again.')) {
-                                        deleteUser(email);
-                                        errorMsg.textContent = 'Account deleted. Please Sign Up again.';
-                                        errorMsg.style.color = '#10b981';
-                                        setTimeout(() => {
+
+                                    // Show Premium Delete Modal instead of confirm
+                                    const deleteModal = document.getElementById('deleteConfirmModal');
+                                    const emailDisplay = document.getElementById('deleteEmailDisplay');
+                                    const confirmDeleteBtn = document.getElementById('confirmDelete');
+                                    const cancelDeleteBtn = document.getElementById('cancelDelete');
+
+                                    if (deleteModal) {
+                                        if (emailDisplay) emailDisplay.textContent = email;
+                                        deleteModal.style.display = 'flex';
+                                        setTimeout(() => deleteModal.style.opacity = '1', 10);
+
+                                        // Handle Confirm Delete
+                                        const handleConfirm = () => {
+                                            deleteUser(email);
+
+                                            // Update UI
                                             document.getElementById('loginModal').style.display = 'none';
-                                            document.getElementById('signupModal').style.display = 'flex';
-                                            document.getElementById('signupModal').style.opacity = '1';
-                                            document.getElementById('signupEmail').value = email;
-                                        }, 1500);
+                                            deleteModal.style.display = 'none';
+                                            deleteModal.style.opacity = '0';
+
+                                            // Show Success & Open Signup
+                                            successToast('Account reset successfully. Please Sign Up again.', 'System Reset');
+
+                                            setTimeout(() => {
+                                                document.getElementById('signupModal').style.display = 'flex';
+                                                setTimeout(() => document.getElementById('signupModal').style.opacity = '1', 50);
+                                                const signupEmailInput = document.getElementById('signupEmail');
+                                                if (signupEmailInput) signupEmailInput.value = email;
+                                            }, 1000);
+
+                                            // Cleanup listeners to avoid multiple firings
+                                            confirmDeleteBtn.removeEventListener('click', handleConfirm);
+                                        };
+
+                                        // Handle Cancel
+                                        const handleCancel = () => {
+                                            deleteModal.style.display = 'none';
+                                            deleteModal.style.opacity = '0';
+                                            confirmDeleteBtn.removeEventListener('click', handleConfirm);
+                                            cancelDeleteBtn.removeEventListener('click', handleCancel);
+                                        };
+
+                                        confirmDeleteBtn.addEventListener('click', handleConfirm);
+                                        cancelDeleteBtn.addEventListener('click', handleCancel);
                                     }
                                 });
                             }

@@ -604,6 +604,30 @@
         </div>
     </div>
 
+    <!-- Premium Delete Account Modal (New) -->
+    <div class="popup-overlay" id="deleteConfirmModal" style="display: none; opacity: 0;">
+        <div class="popup-container" style="max-width: 420px; text-align: center;">
+            <div class="logout-icon-container"
+                style="border-color: rgba(255, 59, 59, 0.6); background: rgba(255, 0, 0, 0.1);">
+                <i class="ri-alarm-warning-line" style="color: #ff3b3b;"></i>
+            </div>
+            <h2 class="popup-title" style="margin-bottom: 15px; color: #ff3b3b;">Reset Account?</h2>
+            <p class="popup-subtitle" style="margin-bottom: 30px;">
+                This will delete your old data so you can <b>Sign Up</b> again.<br>
+                <span style="color: var(--text-muted); font-size: 0.85rem;" id="deleteEmailDisplay"></span>
+            </p>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                <button class="cta-button outline-btn" id="cancelDelete">
+                    Cancel
+                </button>
+                <button class="cta-button primary red-btn" id="confirmDelete">
+                    <i class="ri-delete-bin-line"></i> Yes, Reset
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Submit Review Modal -->
     <div class="popup-overlay" id="submitReviewModal" style="display: none; opacity: 0;">
         <div class="popup-container" style="max-width: 500px;">
