@@ -447,6 +447,66 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Global Trigger Reset (For use in onclick)
+    window.triggerReset = function (email) {
+        const deleteModal = document.getElementById('deleteConfirmModal');
+        const emailDisplay = document.getElementById('deleteEmailDisplay');
+        const confirmDeleteBtn = document.getElementById('confirmDelete');
+        const cancelDeleteBtn = document.getElementById('cancelDelete');
+
+        if (deleteModal) {
+            if (emailDisplay) emailDisplay.textContent = email;
+            deleteModal.style.display = 'flex';
+            setTimeout(() => deleteModal.style.opacity = '1', 10);
+
+            // Handle Confirm Delete
+            const handleConfirm = () => {
+                deleteUser(email);
+
+                // Update UI
+                document.getElementById('loginModal').style.display = 'none';
+                deleteModal.style.display = 'none';
+                deleteModal.style.opacity = '0';
+
+                // Show Success & Open Signup
+                successToast('Account reset successfully. Please Sign Up again.', 'System Reset');
+
+                setTimeout(() => {
+                    document.getElementById('signupModal').style.display = 'flex';
+                    setTimeout(() => document.getElementById('signupModal').style.opacity = '1', 50);
+                    const signupEmailInput = document.getElementById('signupEmail');
+                    if (signupEmailInput) signupEmailInput.value = email;
+                }, 1000);
+
+                // Cleanup listeners
+                confirmDeleteBtn.removeEventListener('click', handleConfirm);
+                cancelDeleteBtn.removeEventListener('click', handleCancel); // Clean cancel too when confirmed
+            };
+
+            // Handle Cancel
+            const handleCancel = () => {
+                deleteModal.style.display = 'none';
+                deleteModal.style.opacity = '0';
+                confirmDeleteBtn.removeEventListener('click', handleConfirm); // Clean confirm too when cancelled
+                cancelDeleteBtn.removeEventListener('click', handleCancel);
+            };
+
+            // Add new listeners (removing old ones to be safe is handled by the closures above somewhat, 
+            // but ideally we clone node or use oneshot. Since modal is persistent, we rely on cleanup above)
+            // Better approach for stability: recreate buttons or use onclick property reset. 
+            // For now, let's use the cleanup approach which works if user follows flow.
+
+            // To be absolutely safe against multiple binds if they cancel/reopen repeatedly without clicking:
+            const newConfirm = confirmDeleteBtn.cloneNode(true);
+            const newCancel = cancelDeleteBtn.cloneNode(true);
+            confirmDeleteBtn.parentNode.replaceChild(newConfirm, confirmDeleteBtn);
+            cancelDeleteBtn.parentNode.replaceChild(newCancel, cancelDeleteBtn);
+
+            newConfirm.addEventListener('click', handleConfirm);
+            newCancel.addEventListener('click', handleCancel);
+        }
+    };
+
     // Login Form Submit
     const loginForm = document.getElementById('loginForm');
     if (loginForm) {
@@ -468,63 +528,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (errorMsg) {
                     // Show error with RESET option if account exists but password wrong
                     if (result.error === 'Invalid email or password') {
-                        errorMsg.innerHTML = `${result.error}. <br><a href="#" id="forceResetBtn" style="color: #ff3b3b; text-decoration: underline; font-weight: bold;">Reset this account?</a>`;
-
-                        // Add listener to new reset button
-                        setTimeout(() => {
-                            const resetBtn = document.getElementById('forceResetBtn');
-                            if (resetBtn) {
-                                resetBtn.addEventListener('click', (e) => {
-                                    e.preventDefault();
-
-                                    // Show Premium Delete Modal instead of confirm
-                                    const deleteModal = document.getElementById('deleteConfirmModal');
-                                    const emailDisplay = document.getElementById('deleteEmailDisplay');
-                                    const confirmDeleteBtn = document.getElementById('confirmDelete');
-                                    const cancelDeleteBtn = document.getElementById('cancelDelete');
-
-                                    if (deleteModal) {
-                                        if (emailDisplay) emailDisplay.textContent = email;
-                                        deleteModal.style.display = 'flex';
-                                        setTimeout(() => deleteModal.style.opacity = '1', 10);
-
-                                        // Handle Confirm Delete
-                                        const handleConfirm = () => {
-                                            deleteUser(email);
-
-                                            // Update UI
-                                            document.getElementById('loginModal').style.display = 'none';
-                                            deleteModal.style.display = 'none';
-                                            deleteModal.style.opacity = '0';
-
-                                            // Show Success & Open Signup
-                                            successToast('Account reset successfully. Please Sign Up again.', 'System Reset');
-
-                                            setTimeout(() => {
-                                                document.getElementById('signupModal').style.display = 'flex';
-                                                setTimeout(() => document.getElementById('signupModal').style.opacity = '1', 50);
-                                                const signupEmailInput = document.getElementById('signupEmail');
-                                                if (signupEmailInput) signupEmailInput.value = email;
-                                            }, 1000);
-
-                                            // Cleanup listeners to avoid multiple firings
-                                            confirmDeleteBtn.removeEventListener('click', handleConfirm);
-                                        };
-
-                                        // Handle Cancel
-                                        const handleCancel = () => {
-                                            deleteModal.style.display = 'none';
-                                            deleteModal.style.opacity = '0';
-                                            confirmDeleteBtn.removeEventListener('click', handleConfirm);
-                                            cancelDeleteBtn.removeEventListener('click', handleCancel);
-                                        };
-
-                                        confirmDeleteBtn.addEventListener('click', handleConfirm);
-                                        cancelDeleteBtn.addEventListener('click', handleCancel);
-                                    }
-                                });
-                            }
-                        }, 100);
+                        // Use inline onclick for 100% reliability
+                        errorMsg.innerHTML = `${result.error}. <br><a href="#" onclick="window.triggerReset('${email}'); return false;" style="color: #ff3b3b; text-decoration: underline; font-weight: bold;">Reset this account?</a>`;
                     } else {
                         errorMsg.textContent = result.error;
                     }

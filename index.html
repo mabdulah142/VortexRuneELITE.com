@@ -577,6 +577,16 @@
                         onclick="document.getElementById('loginModal').style.display='none'; document.getElementById('signupModal').style.display='flex'; document.getElementById('signupModal').style.opacity='1'; return false;"
                         style="color: var(--primary-gold); text-decoration: none;">Sign up here</a>
                 </p>
+
+                <!-- Silent Fix Helper -->
+                <p
+                    style="text-align: center; margin-top: 15px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 10px;">
+                    <a href="#"
+                        onclick="if(confirm('Clear all local data and fix login issues?')){localStorage.clear(); location.reload();} return false;"
+                        style="color: #666; font-size: 0.75rem; text-decoration: none; opacity: 0.7;">
+                        <i class="ri-tools-line"></i> Fix Login Issues
+                    </a>
+                </p>
             </form>
         </div>
     </div>
