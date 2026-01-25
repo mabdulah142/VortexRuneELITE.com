@@ -343,39 +343,19 @@ function getUserOrderStats(userId) {
 
 // Update UI based on login status
 function updateAuthUI() {
-    const session = getCurrentSession();
+    // FORCE GUEST MODE - REMOVE LOGIN SYSTEM
     const signupBtn = document.getElementById('signupBtn');
     const loginBtn = document.getElementById('loginBtn');
     const userProfileBtn = document.getElementById('userProfileBtn');
     const navMyTickets = document.getElementById('navMyTickets');
 
-    if (session && session.loggedIn) {
-        // Hide login/signup buttons
-        if (signupBtn) signupBtn.style.display = 'none';
-        if (loginBtn) loginBtn.style.display = 'none';
+    // Always hide auth buttons
+    if (signupBtn) signupBtn.style.display = 'none';
+    if (loginBtn) loginBtn.style.display = 'none';
+    if (userProfileBtn) userProfileBtn.style.display = 'none';
 
-        // Show profile button
-        if (userProfileBtn) {
-            userProfileBtn.style.display = 'flex';
-            const profileAvatar = userProfileBtn.querySelector('.profile-avatar');
-            const profileName = userProfileBtn.querySelector('.profile-name');
-            if (profileAvatar) profileAvatar.src = session.gravatarUrl;
-            if (profileName) profileName.textContent = session.username;
-        }
-
-        // Show My Tickets
-        if (navMyTickets) navMyTickets.style.display = 'block';
-    } else {
-        // Show login/signup buttons
-        if (signupBtn) signupBtn.style.display = 'flex';
-        if (loginBtn) loginBtn.style.display = 'flex';
-
-        // Hide profile button
-        if (userProfileBtn) userProfileBtn.style.display = 'none';
-
-        // Hide My Tickets
-        if (navMyTickets) navMyTickets.style.display = 'none';
-    }
+    // Always show My Tickets (Guest Mode)
+    if (navMyTickets) navMyTickets.style.display = 'block';
 }
 
 // Initialize auth on page load

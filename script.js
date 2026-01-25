@@ -570,7 +570,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (ticket.rsn && ticket.discord) {
                 saveTicket(ticket);
-                successToast('🎉 Your order has been received! Our elite team will review your request and reach out to you on Discord within 24 hours. Thank you for choosing VortexRune Elite!', '✅ Order Successfully Submitted!');
+                successToast('🎉 Your order has been received! Our elite team will review your request and reach out to you on this website (Check My Tickets) within 24 hours.', '✅ Order Successfully Submitted!');
                 orderTicketModal.style.display = 'none';
                 // Clear inputs
                 document.getElementById('ticketRSN').value = '';
