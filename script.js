@@ -2,7 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const popup = document.getElementById('welcomePopup');
     const closeBtn = document.getElementById('closePopup');
     const mainContent = document.querySelector('.main-content');
-    const ctaBtn = document.querySelector('.cta-button.primary');
+    const ctaBtn = document.getElementById('exploreServicesBtn');
 
     // Function to close popup
     const closePopup = () => {
@@ -16,8 +16,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 500);
     };
 
-    closeBtn.addEventListener('click', closePopup);
-    ctaBtn.addEventListener('click', closePopup); // Explore services also closes popup
+    if (closeBtn) closeBtn.addEventListener('click', closePopup);
+    if (ctaBtn) ctaBtn.addEventListener('click', closePopup); // Explore services also closes popup
 
     // === NEW ADMIN ACCESS Logic ===
     const triggerPrivate = document.getElementById('triggerPrivate');
