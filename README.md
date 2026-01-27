@@ -106,7 +106,7 @@ void-chromosphere/
 
 1. **Access Admin Panel**
    - Click "Admin Access" in navbar (or "Private Access" in welcome popup)
-   - Enter password: `LKCG`
+   - Enter password: password
    - You'll be redirected to the admin dashboard
 
 2. **Manage Services** (Services Management Tab)
@@ -138,7 +138,7 @@ void-chromosphere/
 ### Change Admin Password
 Edit in `script.js` (line 54):
 ```javascript
-if (password === 'LKCG') {  // Change 'LKCG' to your password
+if (password === 'password') {  // Change 'password' to your password
 ```
 
 ### Change Colors
@@ -229,3 +229,4 @@ For questions or issues, contact:
 ---
 
 Made with ❤️ for the OSRS community
+
