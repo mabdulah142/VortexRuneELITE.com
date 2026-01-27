@@ -18,7 +18,7 @@ A stunning, feature-rich OSRS (Old School RuneScape) services website with moder
 - User profile display in navbar
 
 ### 👨‍💼 **Admin Dashboard**
-- Secure admin access (Password: `LKCG`)
+- Secure admin access (Password: ``)
 - Service management (Add/Edit/Delete)
 - Ticket & order management
 - Real-time chat with customers
@@ -229,4 +229,5 @@ For questions or issues, contact:
 ---
 
 Made with ❤️ for the OSRS community
+
 
