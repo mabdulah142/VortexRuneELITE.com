@@ -49,9 +49,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // 3. Submit Password
-    submitPass.addEventListener('click', () => {
+    submitPass.addEventListener('click', async () => {
         const password = passInput.value;
-        if (password === 'LKCG') {
+        const hashBuffer = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(password));
+        const hashHex = [...new Uint8Array(hashBuffer)].map(b => b.toString(16).padStart(2, '0')).join('');
+        if (hashHex === 'be7415729cb812a0760e22fabb493733356899f0b1c98b4aa36bef388c2aab88') {
             // Success
             adminLoginView.style.display = 'none';
             adminDashboardView.style.display = 'block'; // Show Dashboard
